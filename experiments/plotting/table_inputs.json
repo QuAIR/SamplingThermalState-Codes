@@ -1,0 +1,541 @@
+{
+  "schema": "gibbs.application-table-inputs/v1",
+  "paper_table_axes_complete": true,
+  "csv_sha256": {
+    "metrics.csv": "6edd0b7c87126713d911286b6234f63aa8a2694239a58deb44470d1eea2a08f6",
+    "classical.csv": "9866d5b8e7d0bd019e1a9bcf90ac7080ad10fc8b67aea8acbb461446fe132bf1",
+    "timings.csv": "f93a460073715ba29b6ed0e5f1da0242c671cfc437b8b46fe0d6fd09e5586ff1",
+    "quench.csv": "5f2eb03bee33b66d6327d0aaab3a0f49ab27f0edc1d6705582db45c9fb168321",
+    "source_costs.csv": "a95e8602cac0cb5815752a0fadb3c1cc6b5d0edb8a9e91d44fdc5fa6808ad0d7",
+    "fit_costs.csv": "2f5592e49b9129bdc7dccd053dad99a8c947fec48b536b10c656e92cd576672f"
+  },
+  "row_counts": {
+    "metrics.csv": 216,
+    "classical.csv": 54,
+    "timings.csv": 1386,
+    "quench.csv": 42,
+    "source_costs.csv": 18,
+    "fit_costs.csv": 36
+  },
+  "columns": {
+    "metrics.csv": [
+      "task",
+      "family",
+      "n",
+      "budget",
+      "source_rep",
+      "control",
+      "distribution",
+      "metric",
+      "value",
+      "test_instances"
+    ],
+    "classical.csv": [
+      "family",
+      "n",
+      "source_rep",
+      "distribution",
+      "method",
+      "mse",
+      "instances",
+      "outside_physical_range"
+    ],
+    "timings.csv": [
+      "family",
+      "n",
+      "task",
+      "source_rep",
+      "batch",
+      "method",
+      "repetition",
+      "calls_per_repeat",
+      "seconds_per_query"
+    ],
+    "quench.csv": [
+      "family",
+      "n",
+      "budget",
+      "source_rep",
+      "control",
+      "distribution",
+      "mse",
+      "target_mean_square",
+      "relative_rmse"
+    ],
+    "source_costs.csv": [
+      "family",
+      "n",
+      "source_rep",
+      "attempts",
+      "accepted_train",
+      "accepted_validation",
+      "rounds_per_output",
+      "expected_cnot_per_output",
+      "source_kernel_seconds",
+      "measurement_seconds"
+    ],
+    "fit_costs.csv": [
+      "task",
+      "family",
+      "n",
+      "budget",
+      "source_rep",
+      "control",
+      "trial_count",
+      "gpu_process_seconds"
+    ]
+  },
+  "scope": "Numerical inputs for the five application tables and their reported source, fitting, and time-evolution checks.",
+  "settings": {
+    "beta": 2,
+    "families": [
+      "tfim",
+      "mixed"
+    ],
+    "sizes": [
+      4,
+      6,
+      8
+    ],
+    "source_repetitions": 3,
+    "main_budget": 131072,
+    "validation_records": 4096,
+    "test_instances": 8192
+  },
+  "test_domains": {
+    "regional": {
+      "coefficient_support": "[-b,b]^L",
+      "b": "min(1,2/sqrt(L))",
+      "independent_uniform_coefficients": true
+    },
+    "broad_uniform": {
+      "coefficient_support": "[-1,1]^L",
+      "independent_uniform_coefficients": true
+    },
+    "L": {
+      "tfim": "2*n-1",
+      "mixed": "3*n-1"
+    },
+    "discrimination": "Balanced matching and independently nonmatching Hamiltonian pairs; one global X/Z measurement.",
+    "quench_times": "Independent uniform times in [0,2]."
+  },
+  "selection": {
+    "metrics.csv": "Prediction: regional learned MSE for sampled-data budgets 8192/32768/131072 and both controls at 131072; sampled-data broad MSE at 131072. Discrimination: broad learned accuracy for the same five training settings and the exact fixed-measurement Bayes accuracy at 131072.",
+    "classical.csv": "Third-order NLCE on both families and free-fermion expectations on TF; regional and broad inputs.",
+    "timings.csv": "The learning model and exact calculation for both tasks; third-order NLCE and TF free-fermion calculations for expectation prediction.",
+    "quench.csv": "Regional sampled/shuffled comparisons for all sizes; sampled-data broad checks at n=8.",
+    "source_costs.csv": "Three static-source repetitions for each family and size, shared across compatible tasks and budgets.",
+    "fit_costs.csv": "Sampled-data static-task fits with 131072 training records."
+  },
+  "statistics": {
+    "performance": "Arithmetic mean of three independent source/training/test repetitions; each CSV row retains one repetition.",
+    "query_time": "Median of 21 blocks; seconds_per_query is normalized per input, including for batches of 128.",
+    "speedup": "Ratio of existing-method to learning-model median single-input query time after training.",
+    "query_timing_includes": [
+      "Input preprocessing",
+      "Prediction and final decision"
+    ],
+    "query_timing_excludes": [
+      "Source generation",
+      "Training",
+      "Input-independent operator and model setup"
+    ],
+    "source_costs": "Attempts count all generated source outputs, including surplus. Each source is counted once. Source kernel and measurement times are simulator times.",
+    "fit_costs": "gpu_process_seconds records the GPU fitting process, including six hyperparameter trials and process overhead. It is separate from CPU query time.",
+    "end_to_end_speedup_claimed": false,
+    "nlce_outputs_clipped": false,
+    "outside_physical_range": "Number of predicted observable components exceeding magnitude one by more than 1e-10; denominator instances*L."
+  },
+  "recorded_query_timing_environment": {
+    "threads": 1,
+    "dtype": "float64",
+    "device": "cpu",
+    "warmups": 5,
+    "timed_repetitions": 21,
+    "batches": [
+      1,
+      128
+    ],
+    "timing_checkpoint_source_rep": 0,
+    "serial_block_target_seconds": 0.003,
+    "maximum_serial_calls": 64,
+    "warmup_before_each_block": 1,
+    "numpy_version": "2.5.2",
+    "torch_version": "2.13.0+cu130"
+  },
+  "quench_product_formula_check": {
+    "steps": 128,
+    "distribution": "regional",
+    "instances_per_repetition": 32,
+    "selection": "First fixed 32 test inputs in each repetition.",
+    "comparison": "Local expectations under the symmetric product formula versus exact evolution.",
+    "scope": "Finite numerical check; not a uniform error bound.",
+    "maximum_absolute_response_error": 9.198551229955276e-05,
+    "records": [
+      {
+        "family": "tfim",
+        "n": 4,
+        "source_rep": 0,
+        "instances": 32,
+        "maximum_absolute_response_error": 8.627533585922609e-05,
+        "response_rmse": 1.6632940599777983e-05
+      },
+      {
+        "family": "mixed",
+        "n": 4,
+        "source_rep": 0,
+        "instances": 32,
+        "maximum_absolute_response_error": 8.380617541603463e-05,
+        "response_rmse": 1.7059542337066532e-05
+      },
+      {
+        "family": "tfim",
+        "n": 6,
+        "source_rep": 0,
+        "instances": 32,
+        "maximum_absolute_response_error": 6.326130408151887e-05,
+        "response_rmse": 1.2783147338079062e-05
+      },
+      {
+        "family": "mixed",
+        "n": 6,
+        "source_rep": 0,
+        "instances": 32,
+        "maximum_absolute_response_error": 7.488835915235581e-05,
+        "response_rmse": 1.3701714288389272e-05
+      },
+      {
+        "family": "tfim",
+        "n": 8,
+        "source_rep": 0,
+        "instances": 32,
+        "maximum_absolute_response_error": 5.037464142018666e-05,
+        "response_rmse": 1.115502963085745e-05
+      },
+      {
+        "family": "mixed",
+        "n": 8,
+        "source_rep": 0,
+        "instances": 32,
+        "maximum_absolute_response_error": 9.198551229955276e-05,
+        "response_rmse": 1.2095106570547794e-05
+      },
+      {
+        "family": "tfim",
+        "n": 4,
+        "source_rep": 1,
+        "instances": 32,
+        "maximum_absolute_response_error": 6.885981612758663e-05,
+        "response_rmse": 1.4403497577270332e-05
+      },
+      {
+        "family": "mixed",
+        "n": 4,
+        "source_rep": 1,
+        "instances": 32,
+        "maximum_absolute_response_error": 7.373557538167819e-05,
+        "response_rmse": 1.8123407724212434e-05
+      },
+      {
+        "family": "tfim",
+        "n": 6,
+        "source_rep": 1,
+        "instances": 32,
+        "maximum_absolute_response_error": 8.49899712171559e-05,
+        "response_rmse": 1.6458256495158945e-05
+      },
+      {
+        "family": "mixed",
+        "n": 6,
+        "source_rep": 1,
+        "instances": 32,
+        "maximum_absolute_response_error": 8.076702719522766e-05,
+        "response_rmse": 1.0703368513885723e-05
+      },
+      {
+        "family": "tfim",
+        "n": 8,
+        "source_rep": 1,
+        "instances": 32,
+        "maximum_absolute_response_error": 8.257215376539229e-05,
+        "response_rmse": 1.3758471538205517e-05
+      },
+      {
+        "family": "mixed",
+        "n": 8,
+        "source_rep": 1,
+        "instances": 32,
+        "maximum_absolute_response_error": 4.830933811603155e-05,
+        "response_rmse": 1.1772801338761664e-05
+      },
+      {
+        "family": "tfim",
+        "n": 4,
+        "source_rep": 2,
+        "instances": 32,
+        "maximum_absolute_response_error": 7.840475217829601e-05,
+        "response_rmse": 1.7629904105830038e-05
+      },
+      {
+        "family": "mixed",
+        "n": 4,
+        "source_rep": 2,
+        "instances": 32,
+        "maximum_absolute_response_error": 8.898612527907107e-05,
+        "response_rmse": 1.7904952712693235e-05
+      },
+      {
+        "family": "tfim",
+        "n": 6,
+        "source_rep": 2,
+        "instances": 32,
+        "maximum_absolute_response_error": 7.077440791111722e-05,
+        "response_rmse": 1.1174287499382638e-05
+      },
+      {
+        "family": "mixed",
+        "n": 6,
+        "source_rep": 2,
+        "instances": 32,
+        "maximum_absolute_response_error": 7.52254231050492e-05,
+        "response_rmse": 1.4953810295153336e-05
+      },
+      {
+        "family": "tfim",
+        "n": 8,
+        "source_rep": 2,
+        "instances": 32,
+        "maximum_absolute_response_error": 6.736585252070659e-05,
+        "response_rmse": 1.282205471194111e-05
+      },
+      {
+        "family": "mixed",
+        "n": 8,
+        "source_rep": 2,
+        "instances": 32,
+        "maximum_absolute_response_error": 7.388198146851543e-05,
+        "response_rmse": 1.3449046491727729e-05
+      }
+    ]
+  },
+  "rendering": {
+    "entrypoint": "python -m experiments.plotting.tables",
+    "input_flag": "--data",
+    "output_flag": "--output",
+    "table_outputs": [
+      "application_tables.md"
+    ],
+    "dependencies": [
+      "Python standard library"
+    ],
+    "format": "Markdown. Values preserve manuscript units and display precision. Scientific notation uses e for powers of ten."
+  },
+  "paper_tables": {
+    "Table I": {
+      "paper_label": "tab:learning",
+      "caption": "Performance of neural networks trained on thermal-drift samples versus direct baselines (in parentheses: third-order NLCE for expectation prediction and exact minimum-error discrimination for state discrimination) on n-qubit transverse-field Ising chains at β=2. Expectation prediction estimates local observables of G(β,H) from H; state discrimination decides whether ρ=G(β,H) from H and a single measurement shot of ρ. Reported mean squared errors (MSE, in units of 10⁻³) and accuracies are averaged over three independent training runs; speedups denote ratios of median single-instance inference times after training.",
+      "renderer": "experiments.plotting.tables.main_table",
+      "rows": {
+        "family": "tfim",
+        "n": [
+          4,
+          6,
+          8
+        ]
+      },
+      "columns": {
+        "Expectation prediction MSE (baseline in parentheses)": "1000 × regional prediction MSE (physical, budget=131072); parentheses: 1000 × regional NLCE MSE.",
+        "Expectation prediction speedup": "Query median for p3 nlce3 divided by p3 nn, batch=1.",
+        "Discrimination accuracy (baseline in parentheses)": "100 × broad discrimination accuracy (physical, budget=131072); parentheses: 100 × broad Bayes accuracy.",
+        "Discrimination speedup": "Query median for p5 ed divided by p5 nn, batch=1."
+      }
+    },
+    "Table S2": {
+      "paper_label": "tab:app-training",
+      "caption": "Training data and sample count. (a) Mean squared error for predicting expectation values on the regional uniform test ensemble. (b) Accuracy (%) for thermal-state discrimination on the broad uniform test ensemble. M counts single-copy training records. Sampled data are measurement records generated by the sampling algorithm. Shuffled data break their training correspondence; ideal data replace each measurement outcome by a draw from the exact Gibbs state at the same Hamiltonian label. All entries are means of three independent repetitions. TF and MF denote transverse-field and mixed-field chains, respectively.",
+      "renderer": "experiments.plotting.tables.training_table",
+      "rows": {
+        "family": [
+          "tfim",
+          "mixed"
+        ],
+        "n": [
+          4,
+          6,
+          8
+        ]
+      },
+      "panels": {
+        "a": "regional prediction MSE",
+        "b": "100 × broad discrimination accuracy"
+      },
+      "columns": {
+        "Sampled (M=8192, 32768 or 131072)": "control=physical; budget=M from the column header.",
+        "Shuffled (M=131072)": "control=shuffle; budget=131072.",
+        "Ideal (M=131072)": "control=ideal_gibbs; budget=131072."
+      }
+    },
+    "Table S3": {
+      "paper_label": "tab:app-domains",
+      "caption": "Test domains at M=131072. (a) Mean squared error for predicting expectation values. Regional and broad denote independent uniform coefficients in [-b,b] and [-1,1], respectively, with b=min(1,2/√L), L=2n-1 for TF, and L=3n-1 for MF. Third-order NLCE uses the three-site numerical linked-cluster expansion. (b) Accuracy (%) for thermal-state discrimination on the broad ensemble, using the same single X/Z measurement for both methods. Entries are means of three independent repetitions; TF and MF denote transverse-field and mixed-field chains.",
+      "renderer": "experiments.plotting.tables.domains_table",
+      "rows": {
+        "family": [
+          "tfim",
+          "mixed"
+        ],
+        "n": [
+          4,
+          6,
+          8
+        ]
+      },
+      "panels": {
+        "a": {
+          "Regional, learning": "regional prediction MSE; control=physical; budget=131072.",
+          "Regional, third-order NLCE": "regional NLCE MSE.",
+          "Broad, learning": "broad_uniform prediction MSE; control=physical; budget=131072.",
+          "Broad, third-order NLCE": "broad_uniform NLCE MSE."
+        },
+        "b": {
+          "Minimum-error discrimination": "100 × broad Bayes accuracy.",
+          "Learning": "100 × broad discrimination accuracy; control=physical; budget=131072."
+        }
+      }
+    },
+    "Table S4": {
+      "paper_label": "tab:app-timing",
+      "caption": "Prediction time in microseconds per input. (a) Predicting expectation values. (b) Thermal-state discrimination. Values are medians of 21 timing blocks on one CPU thread in double precision, including preprocessing. Batch 128 times are divided by 128. Data generation, training, and input-independent operator and model setup are excluded. Third-order NLCE uses the three-site expansion; the free-fermion method applies only to TF chains. Minimum-error discrimination uses probabilities calculated by exact diagonalization. TF and MF denote transverse-field and mixed-field chains.",
+      "renderer": "experiments.plotting.tables.timing_table",
+      "rows": {
+        "family": [
+          "tfim",
+          "mixed"
+        ],
+        "n": [
+          4,
+          6,
+          8
+        ],
+        "batch": [
+          1,
+          128
+        ]
+      },
+      "panels": {
+        "a": {
+          "task": "p3",
+          "methods_in_column_order": [
+            "ed",
+            "nlce3",
+            "nn",
+            "free_fermion"
+          ]
+        },
+        "b": {
+          "task": "p5",
+          "methods_in_column_order": [
+            "ed",
+            "nn"
+          ]
+        }
+      },
+      "value": "1e6 × query median (µs/input); free_fermion applies to tfim only."
+    },
+    "Table S5": {
+      "paper_label": "tab:app-quench",
+      "caption": "Predicting time evolution: mean squared error for local expectation values after evolution under the fixed Hamiltonian Q, using M=131072 training records. Test Hamiltonians are drawn from the regional uniform ensemble, and times are independent and uniform over the full interval [0,2]. Sampled data are generated by the sampling algorithm; shuffled data break the correspondence between Hamiltonian–time inputs and measurement records. Entries are means of three independent repetitions, each with 8192 test inputs. TF and MF denote transverse-field and mixed-field initial Hamiltonians.",
+      "renderer": "experiments.plotting.tables.quench_table",
+      "rows": {
+        "family": [
+          "tfim",
+          "mixed"
+        ],
+        "n": [
+          4,
+          6,
+          8
+        ]
+      },
+      "columns": {
+        "Sampled data": "Regional quench MSE; control=physical.",
+        "Shuffled data": "Regional quench MSE; control=shuffle."
+      }
+    }
+  },
+  "data_series": {
+    "row_labels": {
+      "TF": "tfim",
+      "MF": "mixed",
+      "n": "qubit count",
+      "M": "budget (training records)"
+    },
+    "performance_aggregation": "Mean over source_rep=0,1,2 at the indicated row and column coordinates.",
+    "prediction MSE": {
+      "csv": "metrics.csv",
+      "field": "value",
+      "filters": {
+        "task": "p3",
+        "metric": "learned/mse"
+      },
+      "distribution": "regional or broad_uniform as indicated",
+      "producer": "experiments.applications.evaluation.export_metrics"
+    },
+    "NLCE MSE": {
+      "csv": "classical.csv",
+      "field": "mse",
+      "filters": {
+        "method": "nlce3"
+      },
+      "distribution": "regional or broad_uniform as indicated",
+      "producer": "experiments.applications.evaluation.generate_reference and export_metrics"
+    },
+    "broad discrimination accuracy": {
+      "csv": "metrics.csv",
+      "field": "value",
+      "filters": {
+        "task": "p5",
+        "metric": "learned/correct",
+        "distribution": "broad_uniform"
+      },
+      "producer": "experiments.applications.evaluation.evaluate and export_metrics"
+    },
+    "broad Bayes accuracy": {
+      "csv": "metrics.csv",
+      "field": "value",
+      "filters": {
+        "task": "p5",
+        "metric": "exact_measurement_Bayes/correct",
+        "distribution": "broad_uniform",
+        "control": "physical",
+        "budget": 131072
+      },
+      "producer": "experiments.applications.evaluation.generate_reference and export_metrics"
+    },
+    "query median": {
+      "csv": "timings.csv",
+      "field": "seconds_per_query",
+      "filters": {
+        "source_rep": 0
+      },
+      "aggregation": "Median over repetition 0–20 for one family, n, task, method and batch. Each row is already divided by batch size.",
+      "producer": "experiments.applications.benchmark.benchmark"
+    },
+    "regional quench MSE": {
+      "csv": "quench.csv",
+      "field": "mse",
+      "filters": {
+        "distribution": "regional",
+        "budget": 131072
+      },
+      "producer": "experiments.applications.evaluation.evaluate and export_metrics"
+    }
+  },
+  "supplement_text": {
+    "Section D.4, free-fermion precision": "classical.csv: mse for method=free_fermion, family=tfim, both domains; take the maximum over all sizes and source repetitions.",
+    "Section D.7, source outputs and gates": "source_costs.csv: range of attempts across static sources, rounds_per_output and expected_cnot_per_output by family and n. The attempts include surplus.",
+    "Section D.7, fit costs": "fit_costs.csv: gpu_process_seconds for physical fits at budget=131072. Average over source_rep within task/family/n; take the range across family/n. This historical process timer includes startup. New-run completed_trials_seconds measures time inside the training process.",
+    "Section E.3, Trotter check": "quench_product_formula_check.records: maximum_absolute_response_error per regional 32-input check. New runs record max_response_error in tables/provenance.json, regional_trotter_checks.",
+    "Section E.3, eight-qubit time evolution": "quench.csv: n=8, control=physical, family and domain as reported. Take the mean over three repetitions of mse and of relative_rmse separately; multiply the latter by 100 for percent."
+  }
+}

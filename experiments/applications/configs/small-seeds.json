@@ -1,0 +1,437 @@
+{
+  "schema": "gibbs.application-small-seeds/v2",
+  "fits": [
+    {
+      "task": "p3",
+      "family": "mixed",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 6100388825614029855,
+      "control": "ideal_gibbs",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "p3",
+      "family": "mixed",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 4886717346896184378,
+      "control": "physical",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "p3",
+      "family": "mixed",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 1973348443999994982,
+      "control": "shuffle",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "p5",
+      "family": "mixed",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 813734067010812384,
+      "control": "ideal_gibbs",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "p5",
+      "family": "mixed",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 8670312989893166306,
+      "control": "physical",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "p5",
+      "family": "mixed",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 6272151888878585436,
+      "control": "shuffle",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "p3",
+      "family": "mixed",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 6978454593196014236,
+      "control": "ideal_gibbs",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "p3",
+      "family": "mixed",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 3682745813567279733,
+      "control": "physical",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "p3",
+      "family": "mixed",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 5047527152852211787,
+      "control": "shuffle",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "p5",
+      "family": "mixed",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 3195949628809010642,
+      "control": "ideal_gibbs",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "p5",
+      "family": "mixed",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 8737040372609285583,
+      "control": "physical",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "p5",
+      "family": "mixed",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 4468908483990905123,
+      "control": "shuffle",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "p3",
+      "family": "mixed",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 8828853592954371180,
+      "control": "ideal_gibbs",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "p3",
+      "family": "mixed",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 5914955207513965437,
+      "control": "physical",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "p3",
+      "family": "mixed",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 1096168112038413138,
+      "control": "shuffle",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "p5",
+      "family": "mixed",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 187270288880630811,
+      "control": "ideal_gibbs",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "p5",
+      "family": "mixed",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 1747380035425191684,
+      "control": "physical",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "p5",
+      "family": "mixed",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 7625744721900700060,
+      "control": "shuffle",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "p3",
+      "family": "tfim",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 5807606834659706680,
+      "control": "ideal_gibbs",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "p3",
+      "family": "tfim",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 2229455260385202139,
+      "control": "physical",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "p3",
+      "family": "tfim",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 6969324561255165823,
+      "control": "shuffle",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "p5",
+      "family": "tfim",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 1354860195965822752,
+      "control": "ideal_gibbs",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "p5",
+      "family": "tfim",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 2523410345923457450,
+      "control": "physical",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "p5",
+      "family": "tfim",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 3535760170034421385,
+      "control": "shuffle",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "p3",
+      "family": "tfim",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 2537864169612115968,
+      "control": "ideal_gibbs",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "p3",
+      "family": "tfim",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 3285661585810629892,
+      "control": "physical",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "p3",
+      "family": "tfim",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 5912714096150436620,
+      "control": "shuffle",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "p5",
+      "family": "tfim",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 7308403276644474672,
+      "control": "ideal_gibbs",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "p5",
+      "family": "tfim",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 6191748216515290844,
+      "control": "physical",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "p5",
+      "family": "tfim",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 1091177756294006475,
+      "control": "shuffle",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "p3",
+      "family": "tfim",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 3630600508552544531,
+      "control": "ideal_gibbs",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "p3",
+      "family": "tfim",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 3134634146203206003,
+      "control": "physical",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "p3",
+      "family": "tfim",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 2516230867449860230,
+      "control": "shuffle",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "p5",
+      "family": "tfim",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 792322696948905859,
+      "control": "ideal_gibbs",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "p5",
+      "family": "tfim",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 5643829524191222458,
+      "control": "physical",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "p5",
+      "family": "tfim",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 7619607857880788183,
+      "control": "shuffle",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "quench",
+      "family": "mixed",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 4145419285930181178,
+      "control": "physical",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "quench",
+      "family": "mixed",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 2947427902365379847,
+      "control": "shuffle",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "quench",
+      "family": "mixed",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 4437430732853706356,
+      "control": "physical",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "quench",
+      "family": "mixed",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 5101048463945927931,
+      "control": "shuffle",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "quench",
+      "family": "mixed",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 2737639925640149907,
+      "control": "physical",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "quench",
+      "family": "mixed",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 1090836393051409099,
+      "control": "shuffle",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "quench",
+      "family": "tfim",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 1521683506785743329,
+      "control": "physical",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "quench",
+      "family": "tfim",
+      "n": 4,
+      "source_rep": 0,
+      "seed": 1900479198737767843,
+      "control": "shuffle",
+      "oracle_batch_size": 64
+    },
+    {
+      "task": "quench",
+      "family": "tfim",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 2538817152148727792,
+      "control": "physical",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "quench",
+      "family": "tfim",
+      "n": 6,
+      "source_rep": 0,
+      "seed": 2109664593676086667,
+      "control": "shuffle",
+      "oracle_batch_size": 32
+    },
+    {
+      "task": "quench",
+      "family": "tfim",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 7087931740935596724,
+      "control": "physical",
+      "oracle_batch_size": 16
+    },
+    {
+      "task": "quench",
+      "family": "tfim",
+      "n": 8,
+      "source_rep": 0,
+      "seed": 3804481288268165315,
+      "control": "shuffle",
+      "oracle_batch_size": 16
+    }
+  ]
+}

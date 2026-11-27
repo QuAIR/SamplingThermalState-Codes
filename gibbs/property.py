@@ -32,6 +32,48 @@ MAX_WORKERS = min(8, os.cpu_count() or 1)
 
 __all__ = ['build_2d_tfim', 'build_2d_heisenberg', 'negativity_spectrum', 'r_stats_from_gibbs_states', 'compare_terms_full_dim_mc', 'pauli_str_to_matrix']
 
+
+def reference_states(coefficients, pauli_words, beta, *, init_state=None, device="cpu", operators=None):
+    """Compute exact reference states independently of the sampling instrument.
+
+    For a mixed input this is exp(-beta H)/Z. For another fixed input rho0 it
+    is the normalized exp(-beta H/2) rho0 exp(-beta H/2) map used by the legacy
+    error diagnostic. Inputs must already be limited to a manageable batch.
+    """
+    from .runtime import configure_runtime
+
+    configure_runtime(device)
+    if operators is None:
+        operators = torch.as_tensor(np.stack(build_pauli_ops(pauli_words)), device=device)
+    else:
+        operators = torch.as_tensor(operators, dtype=torch.complex128, device=device)
+    coefficients = torch.as_tensor(coefficients, dtype=torch.complex128, device=device)
+    hamiltonians = torch.einsum("bk,kij->bij", coefficients, operators)
+    filters = torch.matrix_exp(-0.5 * beta * hamiltonians)
+    dim = hamiltonians.shape[-1]
+    if init_state is None:
+        initial = torch.eye(dim, dtype=torch.complex128, device=device) / dim
+    else:
+        initial = getattr(init_state, "density_matrix", init_state)
+        initial = torch.as_tensor(initial, dtype=torch.complex128, device=device)
+        if initial.ndim == 1:
+            initial = initial[:, None] * initial.conj()[None, :]
+        initial = initial.reshape(dim, dim)
+        initial = initial / torch.trace(initial)
+    target = filters @ initial @ filters.conj().transpose(-2, -1)
+    target = (target + target.conj().transpose(-2, -1)) / 2
+    return target / torch.diagonal(target, dim1=-2, dim2=-1).sum(-1).real[:, None, None]
+
+
+def sampling_trace_errors(states, coefficients, pauli_words, beta, *, init_state=None, device="cpu", operators=None):
+    """Evaluate per-sample trace distances without invoking data generation."""
+    with torch.no_grad():
+        target = reference_states(coefficients, pauli_words, beta, init_state=init_state, device=device, operators=operators)
+        states = torch.as_tensor(states, dtype=torch.complex128, device=device)
+        differences = states - target
+        differences = (differences + differences.conj().transpose(-2, -1)) / 2
+        return (0.5 * torch.linalg.eigvalsh(differences).abs().sum(-1)).cpu().numpy()
+
 def idx(x, y, Ly):
     return x * Ly + y
 
@@ -836,6 +878,7 @@ def compare_terms_full_dim_mc(
     log_color: bool = True,
     heat_floor: float = 1e-300,
     slice_floor: float = 1e-10,
+    num_step: Optional[int] = None,
 ):
     r"""
     Prepare plotting data for comparing:
@@ -884,7 +927,9 @@ def compare_terms_full_dim_mc(
 
     xi = float(np.sum(np.abs(h)))
     error = 10 ** (-int(error_level))
-    N = compute_num_step(beta, row_key, error, xi=xi)
+    N = compute_num_step(beta, row_key, error, xi=xi) if num_step is None else int(num_step)
+    if N < 1:
+        raise ValueError("num_step must be positive.")
 
     # ---- indices ----
     ix = find_pauli_index(pauli_list, term_x)

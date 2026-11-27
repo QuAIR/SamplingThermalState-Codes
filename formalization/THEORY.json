@@ -1,0 +1,290 @@
+[
+  {
+    "number": "Theorem 1",
+    "alias": "Sampling precision",
+    "lean": "STS.Theorem1",
+    "file": "STS/Main/Sampling.lean",
+    "scope": "Main text and Supplemental Material complete version. A joint high-probability bound on trace-distance error and gate count for the original SWAP repeat-until-success sampler. The finite-history certificate counts failure to finish within the attempt budget; the sampler continues until completion.",
+    "components": [
+      {
+        "part": "Sampling precision",
+        "lean": "STS.PauliFamily.samplingError_probability_le_precisionRate",
+        "file": "STS/Precision/Rate.lean"
+      },
+      {
+        "part": "Joint failure bound",
+        "lean": "STS.PauliFamily.nativeJointFailure_le",
+        "file": "STS/Sampler/NativeExecution.lean"
+      },
+      {
+        "part": "Gate count of a finite native history",
+        "lean": "STS.PauliFamily.nativeHistoryTotalGateCount_le",
+        "file": "STS/Sampler/NativeHistories.lean"
+      }
+    ]
+  },
+  {
+    "number": "Theorem 2",
+    "alias": "Label distribution",
+    "lean": "STS.Theorem2",
+    "file": "STS/Main/Distribution.lean",
+    "scope": "Main text and Supplemental Material complete version. The finite identity, uniform absolute bound, moderate relative limit and change of coordinates have distinct domains.",
+    "components": [
+      {
+        "part": "(i) Reachable endpoints",
+        "lean": "STS.PauliFamily.finite_endpoint_thermal_reweighting",
+        "file": "STS/Distribution/Endpoint.lean"
+      },
+      {
+        "part": "(ii) Global absolute Gaussian error",
+        "lean": "STS.PauliFamily.physical_uniform_gaussian_bound",
+        "file": "STS/Distribution/ThermalGaussian.lean"
+      },
+      {
+        "part": "(iii) Relative limit on moderate, parity-compatible sequences",
+        "lean": "STS.PauliFamily.physical_moderate_gaussian_limit",
+        "file": "STS/Distribution/Moderate.lean"
+      },
+      {
+        "part": "Trace coordinates",
+        "lean": "STS.PauliFamily.label_paper_trace_coordinate",
+        "file": "STS/Model/Label.lean"
+      },
+      {
+        "part": "Gaussian density in trace coordinates",
+        "lean": "STS.PauliFamily.thermalGaussianMass_paper_coordinates",
+        "file": "STS/Distribution/TraceCoordinates.lean"
+      }
+    ]
+  },
+  {
+    "number": "Lemma S1",
+    "alias": "Golden–Thompson inequality",
+    "lean": "STS.LemmaS1",
+    "file": "STS/Paper.lean",
+    "scope": "Trace inequality for finite Hermitian matrices.",
+    "literature_register": "STS/Util/REFERENCE.json",
+    "components": [
+      {
+        "part": "Literature input",
+        "lean": "STS.Util.goldenThompson",
+        "file": "STS/Util/MatrixInequalities.lean"
+      }
+    ]
+  },
+  {
+    "number": "Lemma S2",
+    "alias": "Araki–Lieb–Thirring inequality",
+    "lean": "STS.LemmaS2",
+    "file": "STS/Paper.lean",
+    "scope": "Integer-power trace inequality for positive semidefinite matrices.",
+    "literature_register": "STS/Util/REFERENCE.json",
+    "components": [
+      {
+        "part": "Literature input",
+        "lean": "STS.Util.arakiLiebThirring",
+        "file": "STS/Util/MatrixInequalities.lean"
+      }
+    ]
+  },
+  {
+    "number": "Lemma S3",
+    "alias": "Schwarz lemma",
+    "lean": "STS.LemmaS3",
+    "file": "STS/Paper.lean",
+    "scope": "Cubic Schwarz bound on the open disk for complex normed-space-valued holomorphic functions with a local cubic zero. The value at zero is explicit in the Lean hypotheses.",
+    "components": [
+      {
+        "part": "Norm bound from the local cubic zero",
+        "lean": "STS.Precision.norm_le_cubic_of_isBigO",
+        "file": "STS/Precision/AnalyticRemainder.lean"
+      }
+    ]
+  },
+  {
+    "number": "Lemma S4",
+    "alias": "Local central limit theorem",
+    "lean": "STS.LemmaS4",
+    "file": "STS/Paper.lean",
+    "scope": "Symmetric, irreducible finite-support lattice walk in positive dimension.",
+    "literature_register": "STS/Util/REFERENCE.json",
+    "components": [
+      {
+        "part": "Literature input",
+        "lean": "STS.Util.lawlerLimic_symmetricLocalCLT",
+        "file": "STS/Util/LocalCLT.lean"
+      }
+    ]
+  },
+  {
+    "number": "Lemma S5",
+    "alias": "Moderate deviations",
+    "lean": "STS.LemmaS5",
+    "file": "STS/Paper.lean",
+    "scope": "Strongly aperiodic finite-support lattice walk in positive dimension, with zero mean and zero third moments.",
+    "literature_register": "STS/Util/REFERENCE.json",
+    "components": [
+      {
+        "part": "Literature input",
+        "lean": "STS.Util.lawlerLimic_moderateLocalCLT",
+        "file": "STS/Util/LocalCLT.lean"
+      }
+    ]
+  },
+  {
+    "number": "Theorem S6",
+    "alias": "Thermal-drift circuit",
+    "lean": "STS.TheoremS6",
+    "file": "STS/Channel/TheoremS6.lean",
+    "scope": "Statement and complete version. Computational-basis projectors, branches and linear gate cost for the explicit SWAP circuit on Pauli strings without identity factors."
+  },
+  {
+    "number": "Theorem S7",
+    "alias": "Random-direction Pauli imaginary-time evolution",
+    "lean": "STS.TheoremS7",
+    "file": "STS/Main/Implementation.lean",
+    "scope": "SWAP circuit on the nonidentity support with state-preserving retries; at most 2n ancillas and 21n gates per attempt. An identity Pauli axis uses a classical draw.",
+    "components": [
+      {
+        "part": "Summation of successful retry histories",
+        "lean": "STS.OriginalImplementation.hasSum_retryBranch",
+        "file": "STS/Channel/OriginalRetry.lean"
+      },
+      {
+        "part": "Actual failure probability at most one half",
+        "lean": "STS.OriginalImplementation.fallbackScalar_le_half",
+        "file": "STS/Channel/OriginalImplementation.lean"
+      },
+      {
+        "part": "Geometric tail at the logarithmic retry budget",
+        "lean": "STS.ThermalDriftCircuit.retryCap_tail",
+        "file": "STS/Channel/CircuitResources.lean"
+      }
+    ]
+  },
+  {
+    "number": "Lemma S8",
+    "alias": "SWAP encoding",
+    "lean": "STS.LemmaS8",
+    "file": "STS/Channel/Circuit.lean",
+    "scope": "Matrix identity for the Kraus operators in the bipartite SWAP construction."
+  },
+  {
+    "number": "Lemma S9",
+    "alias": "Trace normalization",
+    "lean": "STS.LemmaS9",
+    "file": "STS/Paper.lean",
+    "scope": "Trace-distance normalization inequality for two positive semidefinite complex square matrices of arbitrary finite dimension with positive traces.",
+    "components": [
+      {
+        "part": "Qubit-space normalization used in the sampler proof",
+        "lean": "STS.Precision.traceDistance_normalize_le",
+        "file": "STS/Precision/Normalization.lean"
+      }
+    ]
+  },
+  {
+    "number": "Lemma S10",
+    "alias": "Fair-sign moments",
+    "lean": "STS.LemmaS10",
+    "file": "STS/Paper.lean",
+    "scope": "Both operator-norm moments for complex z and integer q ≥ 1; the paper orders the palindrome starting with the last factor.",
+    "components": [
+      {
+        "part": "Palindromic product, averaged over fair signs",
+        "lean": "STS.Precision.uniformAverage_symmetricProduct_moment_le",
+        "file": "STS/Precision/FixedAxes.lean"
+      },
+      {
+        "part": "Exponential of the signed sum",
+        "lean": "STS.Precision.uniformAverage_norm_exp_signedMatrixSum_le_exp",
+        "file": "STS/Precision/MatrixMoments.lean"
+      }
+    ]
+  },
+  {
+    "number": "Lemma S11",
+    "alias": "Fair-sign remainder tail",
+    "lean": "STS.LemmaS11",
+    "file": "STS/Paper.lean",
+    "scope": "Cubic tail bound on the entire interval 0 < |t| √(Nq) < 1 for real t, positive N and positive integer q.",
+    "components": [
+      {
+        "part": "Moment tail for the analytic remainder",
+        "lean": "STS.Precision.reference_remainderTail_le_exp",
+        "file": "STS/Precision/FixedAxes.lean"
+      },
+      {
+        "part": "Reversal to the Gram remainder in the paper",
+        "lean": "STS.Precision.reference_gramTail_eq_reversed",
+        "file": "STS/Precision/Reversal.lean"
+      }
+    ]
+  },
+  {
+    "number": "Lemma S12",
+    "alias": "Change of measure",
+    "lean": "STS.LemmaS12",
+    "file": "STS/Paper.lean",
+    "scope": "Transfer bound from fair signs to a binary law with adapted sign probabilities. The paper probability model uses |a| ≤ 1.",
+    "components": [
+      {
+        "part": "Finite likelihood bound",
+        "lean": "STS.Precision.tiltedEventMass_le_exp_mul_sqrt",
+        "file": "STS/Precision/Likelihood.lean"
+      }
+    ]
+  },
+  {
+    "number": "Lemma S13",
+    "alias": "Permutation average",
+    "lean": "STS.LemmaS13",
+    "file": "STS/Paper.lean",
+    "scope": "Exponential-product estimate in a complete real normed algebra with unit of norm one. This includes the finite-dimensional matrix-operator algebra used in the paper.",
+    "components": [
+      {
+        "part": "Average over permutations",
+        "lean": "STS.Distribution.PermutationAverage.norm_average_exp_sub_exp_sum_le",
+        "file": "STS/Distribution/PermutationAverage.lean"
+      }
+    ]
+  },
+  {
+    "number": "Lemma S14",
+    "alias": "Endpoint thermal reweighting",
+    "lean": "STS.LemmaS14",
+    "file": "STS/Paper.lean",
+    "scope": "Multiplicative endpoint identity at reachable points and absolute error bound at every integer lattice point.",
+    "components": [
+      {
+        "part": "Multiplicative identity and relative error",
+        "lean": "STS.PauliFamily.finite_endpoint_thermal_reweighting",
+        "file": "STS/Distribution/Endpoint.lean"
+      },
+      {
+        "part": "Absolute error",
+        "lean": "STS.PauliFamily.endpointProbability_thermal_absolute_error_le",
+        "file": "STS/Distribution/ThermalGaussian.lean"
+      }
+    ]
+  },
+  {
+    "number": "Lemma S15",
+    "alias": "Parity-corrected reference Gaussian",
+    "lean": "STS.LemmaS15",
+    "file": "STS/Paper.lean",
+    "scope": "Uniform absolute estimate and moderate relative limit for the reference walk.",
+    "components": [
+      {
+        "part": "(i) Uniform absolute bound",
+        "lean": "STS.PauliFamily.referenceWalk_uniform_gaussian_bound",
+        "file": "STS/Distribution/Gaussian.lean"
+      },
+      {
+        "part": "(ii) Relative convergence on moderate, parity-compatible sequences",
+        "lean": "STS.PauliFamily.referenceWalk_moderate_parity",
+        "file": "STS/Distribution/Moderate.lean"
+      }
+    ]
+  }
+]

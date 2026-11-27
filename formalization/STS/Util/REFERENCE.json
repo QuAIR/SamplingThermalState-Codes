@@ -1,0 +1,42 @@
+[
+  {
+    "lean": "STS.Util.goldenThompson",
+    "file": "STS/Util/MatrixInequalities.lean",
+    "kind": "sorry",
+    "reference": {
+      "citation": "Peter J. Forrester and Colin J. Thompson, The Golden-Thompson inequality — historical aspects and random matrix applications, arXiv:1408.2008v1 (2014).",
+      "location": "Introduction, equation (1.1), printed page 1 / PDF page 1.",
+      "url": "https://arxiv.org/pdf/1408.2008v1"
+    }
+  },
+  {
+    "lean": "STS.Util.arakiLiebThirring",
+    "file": "STS/Util/MatrixInequalities.lean",
+    "kind": "sorry",
+    "reference": {
+      "citation": "Koenraad M. R. Audenaert, On the Araki-Lieb-Thirring inequality, arXiv:math/0701129v2 (2007).",
+      "location": "Theorem 1, equation (1), reversed inequality for r >= 1, with r = p and q = 1; printed page 1 / PDF page 1.",
+      "url": "https://arxiv.org/pdf/math/0701129v2"
+    }
+  },
+  {
+    "lean": "STS.Util.lawlerLimic_symmetricLocalCLT",
+    "file": "STS/Util/LocalCLT.lean",
+    "kind": "sorry",
+    "reference": {
+      "citation": "Gregory F. Lawler and Vlada Limic, Random Walk: A Modern Introduction, Cambridge University Press (2010).",
+      "location": "Theorem 2.1.3, equation (2.8), specialized to k = 4, printed/PDF page 27; finite-range symmetric irreducible class P_d on pages 10-11; covariance Gaussian equation (2.2) on page 25.",
+      "url": "https://www.math.uchicago.edu/~lawler/srwbook.pdf"
+    }
+  },
+  {
+    "lean": "STS.Util.lawlerLimic_moderateLocalCLT",
+    "file": "STS/Util/LocalCLT.lean",
+    "kind": "sorry",
+    "reference": {
+      "citation": "Gregory F. Lawler and Vlada Limic, Random Walk: A Modern Introduction, Cambridge University Press (2010).",
+      "location": "Theorem 2.3.11, vanishing-third-moment case, printed/PDF page 42; explicit sequence consequence with beta = 3/4 on page 43; class P'_d and P*_d definitions on page 17; Gaussian equation (2.2) on page 25. The finite alphabet supplies the stated exponential-moment hypothesis.",
+      "url": "https://www.math.uchicago.edu/~lawler/srwbook.pdf"
+    }
+  }
+]

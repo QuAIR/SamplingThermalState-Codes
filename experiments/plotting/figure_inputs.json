@@ -1,0 +1,293 @@
+{
+  "schema": "gibbs.figure-inputs/v1",
+  "files": {
+    "error_vs_beta.npz": {
+      "sha256": "ff836e7d9bbf0013eccb5d5aa00d9fd2cd52f9d516a1dcedcba79f833912ae1f",
+      "bytes": 699
+    },
+    "compare_terms_full_dim_mc_data.npz": {
+      "sha256": "7b134737540b0750fcdccb7f3540602b47fdbbd672ed653c25de2b65a44005f4",
+      "bytes": 17204
+    },
+    "tradeoff.npz": {
+      "sha256": "3b64d5551fc168976ce3022319e8af2e92cb58a5cb1b999f74c780b97fc89280",
+      "bytes": 679
+    },
+    "level_statistic.npz": {
+      "sha256": "bbf88437a93aa9dab7adddd38350b6f3eb99353d0dd18156ef26659952e24738",
+      "bytes": 84845
+    },
+    "spsa_exp_results.npz": {
+      "sha256": "01c827fcc3fe4a2259cba9f95d5776144ceb8e7020ea62e85dbdac5365a38b92",
+      "bytes": 15224
+    }
+  },
+  "scope": "Bundled numerical inputs for Figure 2 and the two supplementary numerical figures.",
+  "figure_inputs": {
+    "experiment.pdf": [
+      "error_vs_beta.npz",
+      "compare_terms_full_dim_mc_data.npz",
+      "tradeoff.npz"
+    ],
+    "SM_level_statistics.pdf": [
+      "level_statistic.npz"
+    ],
+    "SM_classification.pdf": [
+      "spsa_exp_results.npz"
+    ]
+  },
+  "settings": {
+    "heisenberg": {
+      "grid": [
+        3,
+        3
+      ],
+      "Jxy_sampling_weight": 0.05,
+      "Jz_sampling_weight": 0.04,
+      "error_parameter": 0.001,
+      "step_rule": "ceil(lambda**2 * beta**k / error_parameter**(2/3))",
+      "source_seed": 20260107
+    },
+    "error_beta": {
+      "betas": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "exponents": [
+        2,
+        1.5,
+        2.5
+      ],
+      "samples_per_point": 100
+    },
+    "distribution": {
+      "beta": 2,
+      "exponent": 2,
+      "empirical_samples": 10000,
+      "theory_samples": 10000,
+      "theory_seed": 20260120,
+      "bin_width": 0.0025,
+      "smoothing_sigma_bins": 1
+    },
+    "tradeoff": {
+      "beta": 2,
+      "exponent_interval": [
+        1,
+        3
+      ],
+      "points": 10,
+      "samples_per_point": 100,
+      "step_numbers": [
+        565,
+        659,
+        769,
+        897,
+        1046,
+        1220,
+        1423,
+        1660,
+        1936,
+        2258
+      ],
+      "chunk_size": 32,
+      "range_statistic": "operator_norm"
+    },
+    "level_statistics": {
+      "grid": [
+        3,
+        3
+      ],
+      "beta": 2,
+      "samples": 20,
+      "J_sampling_weight": 0.1,
+      "h_sampling_weight": 0.025,
+      "initial_state": "exp(-H0)/Tr(exp(-H0))",
+      "initial_hamiltonian": {
+        "Jxy": 0,
+        "Jz": 1,
+        "hz": 0.3,
+        "hx": 0.5
+      }
+    },
+    "classification": {
+      "system_qubits": 2,
+      "repetitions": 10,
+      "iterations": 100,
+      "samples_per_loss_evaluation": 1000,
+      "test_samples": 3000,
+      "trial_seeds": [
+        {
+          "source": 20261109,
+          "test": 20261110,
+          "training": 20261111
+        },
+        {
+          "source": 21261112,
+          "test": 21261113,
+          "training": 21261114
+        },
+        {
+          "source": 22261115,
+          "test": 22261116,
+          "training": 22261117
+        },
+        {
+          "source": 23261118,
+          "test": 23261119,
+          "training": 23261120
+        },
+        {
+          "source": 24261121,
+          "test": 24261122,
+          "training": 24261123
+        },
+        {
+          "source": 25261124,
+          "test": 25261125,
+          "training": 25261126
+        },
+        {
+          "source": 26261127,
+          "test": 26261128,
+          "training": 26261129
+        },
+        {
+          "source": 27261130,
+          "test": 27261131,
+          "training": 27261132
+        },
+        {
+          "source": 28261133,
+          "test": 28261134,
+          "training": 28261135
+        },
+        {
+          "source": 29261136,
+          "test": 29261137,
+          "training": 29261138
+        }
+      ],
+      "beta": 2,
+      "number_of_steps": 360,
+      "model": "H = h1 XX + h2 IZ + h3 ZI",
+      "sampling_weights": [
+        1,
+        1,
+        1
+      ],
+      "training_selection": "abs(h1) >= 0.03",
+      "weight": "0.05 + 0.95 * sigmoid((abs(h1) - 0.03) / 0.0075)",
+      "generation_chunk_size": 4096,
+      "training_samples_per_trial": 4300000,
+      "batches_per_iteration": 43,
+      "parameter_count": 21,
+      "parameter_binding": "registered_tensor_copy_v1",
+      "quairkit_version": "0.5.1",
+      "test_ensemble": "Uniform coefficient triples in [-1,1]^3 excluding [-0.01,0.01]^3; one fixed independent exact-thermal-state test set per trial.",
+      "optimizer": {
+        "name": "Adam",
+        "initial_learning_rate": 0.1,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08
+      },
+      "scheduler": {
+        "name": "ReduceLROnPlateau",
+        "mode": "min",
+        "factor": 0.75,
+        "patience": 10,
+        "min_lr": 0.0001
+      },
+      "checkpoint_policy": "All 100 updated parameter vectors; no selection by test performance."
+    }
+  },
+  "statistics": {
+    "error_beta": "Maximum sampled trace-distance error at each parameter point.",
+    "tradeoff": "err_max is the reciprocal maximum sampled trace-distance error over 100 samples; Hmax_mean is the mean operator norm max(abs(eigvalsh(H))), with sample standard deviation (ddof=1) and SEM equal to that standard deviation divided by sqrt(100).",
+    "level_statistics": "Exploratory modular-spectrum gap-ratio comparison under thermal-drift evolution. The plotted histograms and reference curves are normalized conditionally on r>=0.05.",
+    "classification": "Balanced test success probabilities use equal class priors and are evaluated separately from the recorded weighted training loss. Curves show means over 10 trials with 25th-to-75th percentile bands. The optimal-bound band spans the per-test-set Helstrom bounds, computed as 1/2 + ||rho_positive-rho_negative||_1/4."
+  },
+  "loading": {
+    "allow_pickle": false,
+    "format": "NumPy arrays and a named numeric record dtype for tradeoff.npz."
+  },
+  "plotting": {
+    "entrypoint": "python -m experiments.plotting.figures",
+    "inputs_flag": "--data",
+    "output_flag": "--output",
+    "format": "PDF",
+    "layout": "The bundled inputs use the manuscript layout. The trade-off panel retains exponent positions and C beta, C beta^2, C beta^3 ticks for fresh inputs too. Other fresh inputs use their actual parameters and data ranges; the level-statistics inset requires a declared grid.",
+    "figure2_canvas_inches": [
+      8,
+      2.2
+    ]
+  },
+  "paper_figures": {
+    "Fig. 2(a)": {
+      "paper_label": "fig:num exp",
+      "entrypoint": "experiments/error_beta.py",
+      "input": "error_vs_beta.npz",
+      "curves": {
+        "three error curves": "x=list_beta; y=max_errors_by_scaling[i,:], the maximum of 100 trace distances per point. Rows i=0,1,2 use exponents 2,1.5,2.5."
+      },
+      "statistics_function": "experiments.legacy.evaluate._evaluate_error_beta",
+      "renderer": "experiments.plotting.figures._experiment"
+    },
+    "Fig. 2(b)": {
+      "paper_label": "fig:num exp",
+      "entrypoint": "experiments/distribution.py",
+      "input": "compare_terms_full_dim_mc_data.npz",
+      "curves": {
+        "Algorithm": "x=emp_slice_centers; y=emp_slice_prob_plot. Smoothed empirical bin probabilities for meta_slice_term.",
+        "Theory": "x=th_slice_centers; y=th_slice_prob_plot. Smoothed theoretical bin probabilities for the same coefficient."
+      },
+      "statistics_function": "experiments.legacy.evaluate._evaluate_distribution",
+      "renderer": "experiments.plotting.figures._experiment"
+    },
+    "Fig. 2(c)": {
+      "paper_label": "fig:num exp",
+      "entrypoint": "experiments/tradeoff.py",
+      "input": "tradeoff.npz",
+      "curves": {
+        "inverse precision": "records[].p sets the exponent position of N=ceil(C × β^p); records[].N gives the actual count. Left axis records[].err_max is the reciprocal of the largest trace-distance error.",
+        "operator norm and error bars": "Right axis records[].Hmax_mean is the mean operator norm over 100 samples. records[].Hmax_sem is the sample SD (ddof=1) divided by √100."
+      },
+      "statistics_function": "experiments.legacy.evaluate._evaluate_tradeoff",
+      "renderer": "experiments.plotting.figures._experiment"
+    },
+    "Fig. S2": {
+      "paper_label": "fig:level statistics",
+      "entrypoint": "experiments/level_statistics.py",
+      "input": "level_statistic.npz",
+      "curves": {
+        "initial and output histograms": "initial_hist_edges, initial_hist_counts, output_hist_edges and output_hist_counts. Select bin centers r≥0.05 and normalize each density by the sum of retained density × bin width.",
+        "GOE and Poisson curves": "Analytic reference densities in experiments.plotting.figures._level_statistics, individually normalized on [0.05,1]."
+      },
+      "statistics_function": "experiments.legacy.evaluate._evaluate_level_statistics",
+      "renderer": "experiments.plotting.figures._level_statistics"
+    },
+    "Fig. S3": {
+      "paper_label": "fig:classification",
+      "entrypoint": "experiments/classification.py",
+      "input": "spsa_exp_results.npz",
+      "curves": {
+        "gray and blue accuracy": "fidelities[trial,iteration], balanced test success probability. Gray lines show single trials. Blue line and band use the trial mean and 25th–75th percentiles at each iteration.",
+        "green weighted loss": "losses[trial,iteration]; mean and 25th–75th percentiles over trials.",
+        "orange Helstrom band": "Minimum and maximum of ideal_fidelity_list across the fixed test sets."
+      },
+      "statistics_function": "experiments.legacy.evaluate._evaluate_classification",
+      "renderer": "experiments.plotting.figures._classification",
+      "training_function": "experiments.legacy.train.train"
+    }
+  }
+}

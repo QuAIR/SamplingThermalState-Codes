@@ -1,0 +1,66 @@
+{
+  "name": "paper",
+  "families": [
+    "tfim",
+    "mixed"
+  ],
+  "sizes": [
+    4,
+    6,
+    8
+  ],
+  "repetitions": [
+    0,
+    1,
+    2
+  ],
+  "tasks": [
+    "p3",
+    "p5",
+    "quench"
+  ],
+  "budgets": [
+    8192,
+    32768,
+    131072
+  ],
+  "controls": [
+    "physical",
+    "shuffle",
+    "ideal_gibbs"
+  ],
+  "quench_budgets": [
+    131072
+  ],
+  "quench_controls": [
+    "physical",
+    "shuffle"
+  ],
+  "validation_records": 4096,
+  "test_instances": 8192,
+  "source_batch_size": 8192,
+  "distributions": [
+    "regional",
+    "broad_uniform"
+  ],
+  "models": {
+    "hidden_widths": [
+      64,
+      64
+    ],
+    "learning_rates": [
+      0.003,
+      0.001,
+      0.0003
+    ],
+    "weight_decay": [
+      0.0,
+      0.0001
+    ],
+    "max_epochs": 200,
+    "batch_size": 512,
+    "early_stop_patience": 20,
+    "early_stop_min_delta": 1e-06
+  },
+  "design": "manuscript-v2"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "small",
+  "families": [
+    "tfim",
+    "mixed"
+  ],
+  "sizes": [
+    4,
+    6,
+    8
+  ],
+  "repetitions": [
+    0
+  ],
+  "tasks": [
+    "p3",
+    "p5",
+    "quench"
+  ],
+  "budgets": [
+    128
+  ],
+  "controls": [
+    "physical",
+    "shuffle",
+    "ideal_gibbs"
+  ],
+  "quench_budgets": [
+    128
+  ],
+  "quench_controls": [
+    "physical",
+    "shuffle"
+  ],
+  "validation_records": 64,
+  "test_instances": 128,
+  "source_batch_size": 1024,
+  "distributions": [
+    "regional",
+    "broad_uniform"
+  ],
+  "models": {
+    "hidden_widths": [
+      64,
+      64
+    ],
+    "learning_rates": [
+      0.003
+    ],
+    "weight_decay": [
+      0.0
+    ],
+    "max_epochs": 3,
+    "batch_size": 64,
+    "early_stop_patience": 20,
+    "early_stop_min_delta": 1e-06
+  },
+  "design": "manuscript-v2"
+}
